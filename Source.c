@@ -2,33 +2,30 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#define N 10
 
 void main() {
 
-    int n;
-    printf("Введите размер массива: ");
-    scanf("%d", &n);
-
-    int* A = (int*)malloc(n * sizeof(int));
+    int A[N];
 
     int temp;
     int summa = 0;
     int nyl_index = -1;
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < N; i++) {
         printf("a[%d] = ", i + 1);
         scanf("%d", &temp);
         A[i] = temp;
     }
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < N; i++) {
         if (A[i] == 0) {
             nyl_index = i;
         }
     }
 
-    if (nyl_index != -1 && nyl_index < n - 1) {
-        for (int i = nyl_index + 1; i < n; i++) {
+    if (nyl_index != -1 && nyl_index < N - 1) {
+        for (int i = nyl_index + 1; i < N; i++) {
             summa += abs(A[i]);
         }
         printf("Сумма модулей элементов после последнего нулевого элемента: %d", summa);
